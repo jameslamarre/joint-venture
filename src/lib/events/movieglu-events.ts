@@ -288,12 +288,16 @@ export const getMovieGluEvents = async (
 
     for (const cinema of payload.cinemas ?? []) {
       // eslint-disable-next-line no-console
-      console.info('[movieglu:getMovieGluEvents] Cinema payload', {
-        filmId: selectedFilmId,
-        showDate,
-        cinema,
-        showings: cinema.showings,
-      })
+      // console.info('[movieglu:getMovieGluEvents] Cinema payload', {
+      //   filmId: selectedFilmId,
+      //   showDate,
+      //   cinema,
+      //   showings: cinema.showings,
+      //   times: cinema.showings
+      //     ? Object.values(cinema.showings).flatMap(s => s.times ?? [])
+      //     : [],
+      //   url: cinema.url || cinema.cinema_url,
+      // })
 
       const groupKey = `${showDate}-${cinema.cinema_id}`
 

@@ -24,16 +24,16 @@ export const EventListItemActions = ({
         const hasHref = Boolean(showtime.href)
         const isPending = pendingShowtimeKey === showtimeKey
 
-        if (!hasHref) {
-          return (
-            <span
-              key={showtimeKey}
-              className="font-sans text-[11px] text-[var(--theme-text)] md:text-sm opacity-75"
-            >
-              {showtime.label}
-            </span>
-          )
-        }
+        // if (!hasHref) {
+        //   return (
+        //     <span
+        //       key={showtimeKey}
+        //       className="font-sans text-[11px] text-[var(--theme-text)] md:text-sm opacity-75"
+        //     >
+        //       {showtime.label}
+        //     </span>
+        //   )
+        // }
 
         if (showtime.movieGluLookup) {
           return (
