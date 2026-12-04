@@ -76,6 +76,53 @@ const normalizeDynamicMicrositeHref = (href: string): string => {
   return normalized || '/'
 }
 
+const isSameDomainExternalLink = (href?: string): boolean => {
+  if (!href) {
+    return false
+  }
+
+  const trimmedHref = href.trim()
+
+  if (!trimmedHref) {
+    return false
+  }
+
+  if (
+    trimmedHref.startsWith('/') ||
+    trimmedHref.startsWith('#') ||
+    trimmedHref.startsWith('?')
+  ) {
+    return true
+  }
+
+  const baseOrigin =
+    typeof window !== 'undefined'
+      ? window.location.origin
+      : 'https://ajointventure.com'
+
+  if (
+    typeof URL.canParse === 'function' &&
+    !URL.canParse(trimmedHref, baseOrigin)
+  ) {
+    return false
+  }
+
+  const parsedUrl = new URL(trimmedHref, baseOrigin)
+  const hostname = parsedUrl.hostname.toLowerCase()
+  const currentHostname =
+    typeof window !== 'undefined'
+      ? window.location.hostname.toLowerCase()
+      : undefined
+
+  if (currentHostname && hostname === currentHostname) {
+    return true
+  }
+
+  return (
+    hostname === 'ajointventure.com' || hostname.endsWith('.ajointventure.com')
+  )
+}
+
 type SanityLinkProps = SanityLinkType &
   Omit<LinkProps, 'href'> & {
     text?: string
@@ -178,7 +225,7 @@ export const SanityLink: FC<SanityLinkProps> = ({
   }
 
   const href = normalizeMicrositePath(withQueryAndAnchor(buildHref()))
-  const external = !!externalLink
+  const external = !!externalLink && !isSameDomainExternalLink(externalLink)
 
   return (
     <Link
